@@ -1,0 +1,56 @@
+# Publishes the package to npm when a GitHub Release is published.
+#
+# Requirements before the first release:
+#   1. Add an npm automation token as the repository secret NPM_TOKEN
+#      (or configure npm "trusted publishing" for this workflow and drop NODE_AUTH_TOKEN).
+#   2. npm provenance only works for PUBLIC repositories; make the repo public first,
+#      or remove --provenance and publishConfig.provenance in package.json.
+#   3. Bump "version" in package.json and create the release with the tag v<version>.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance (sigstore)
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: npm publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check that the release tag matches package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Release tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run build
+      - run: npm run test:dist
+      - run: npm run lint:pkg
+
+      - name: Publish with provenance
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
