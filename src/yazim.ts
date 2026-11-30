@@ -21,6 +21,11 @@ export function buyukHarf(metin: string): string {
   return metin.replace(/i/g, 'İ').toUpperCase();
 }
 
+/** Türkçe küçük harf: "I" -> "ı", "İ" -> "i". Ortamın yerel ayarına (ICU) bağlı değildir. */
+export function kucukHarf(metin: string): string {
+  return metin.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase();
+}
+
 function harfUygula(kelime: string, harf: HarfDurumu): string {
   if (harf === 'buyuk') return buyukHarf(kelime);
   if (harf === 'baslik') return kelime.replace(/(^|\s)(\S)/g, (_, bosluk: string, h: string) => bosluk + buyukHarf(h));
