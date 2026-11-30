@@ -1,0 +1,74 @@
+{
+  "name": "turkce-yaziyla",
+  "version": "0.1.0",
+  "description": "Sayıları ve para tutarlarını Türkçe yazıya çevirir (fatura, sözleşme, dekont). Turkish number and money to words: TypeScript, zero dependencies, ESM + CJS.",
+  "keywords": [
+    "turkish",
+    "turkce",
+    "türkçe",
+    "number-to-words",
+    "yaziyla",
+    "yazıyla",
+    "sayi",
+    "para",
+    "tutar",
+    "currency",
+    "invoice",
+    "fatura",
+    "ordinal",
+    "typescript"
+  ],
+  "homepage": "https://github.com/demiralpozturk/turkce-yaziyla#readme",
+  "bugs": {
+    "url": "https://github.com/demiralpozturk/turkce-yaziyla/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/demiralpozturk/turkce-yaziyla.git"
+  },
+  "license": "MIT",
+  "author": "Demiralp Öztürk (https://github.com/demiralpozturk)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "test:dist": "node scripts/smoke.mjs && node scripts/smoke.cjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run test:dist"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.12",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

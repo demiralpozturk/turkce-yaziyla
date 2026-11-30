@@ -1,0 +1,8 @@
+// Derlenmiş CommonJS paketini paket adıyla (exports haritası üzerinden) yükleyip dener.
+const assert = require('node:assert/strict');
+const paket = require('turkce-yaziyla');
+
+assert.equal(paket.sayiyiYaziyaCevir(1250), 'bin iki yüz elli');
+assert.equal(paket.sayiyiYaziyaCevir(-3.05, { ondalikStili: 'tam' }), 'eksi üç tam yüzde beş');
+
+console.log(`CJS tamam: ${Object.keys(paket).sort().join(', ')}`);
