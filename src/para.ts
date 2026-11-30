@@ -1,3 +1,4 @@
+import { secim } from './dogrula.js';
 import { ayristir, type GirdiSecenekleri, type SayiGirdisi } from './girdi.js';
 import { tamSayiKelimeleri } from './kelimeler.js';
 import { birlestir, type YazimSecenekleri } from './yazim.js';
@@ -77,10 +78,7 @@ function paraBirimiBul(p: ParaKodu | ParaBirimi | undefined): Required<ParaBirim
 }
 
 function stilUygula(s: ParaSecenekleri): ParaSecenekleri {
-  if (s.stil === undefined) return s;
-  if (s.stil !== 'fatura') {
-    throw new TypeError(`stil yalnızca 'fatura' olabilir, gelen: ${String(s.stil)}`);
-  }
+  if (secim<ParaStili, undefined>('stil', s.stil, ['fatura'], undefined) === undefined) return s;
   const sonuc: ParaSecenekleri = { ...FATURA };
   for (const [anahtar, deger] of Object.entries(s)) {
     if (deger !== undefined) (sonuc as Record<string, unknown>)[anahtar] = deger;

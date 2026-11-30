@@ -1,3 +1,4 @@
+import { secim } from './dogrula.js';
 import { ayristir, type GirdiSecenekleri, type SayiGirdisi } from './girdi.js';
 import { basamakDogrula, olcekliAyir, yuvarla, type YuvarlamaModu } from './yuvarlama.js';
 
@@ -45,10 +46,7 @@ function elleGrupla(tam: bigint): string {
  */
 export function tlFormat(tutar: SayiGirdisi, secenekler: TlFormatSecenekleri = {}): string {
   const basamak = basamakDogrula(secenekler.ondalikBasamak ?? 2, 'ondalikBasamak', 20);
-  const konum = secenekler.sembolKonumu ?? 'sonra';
-  if (konum !== 'sonra' && konum !== 'once') {
-    throw new TypeError(`sembolKonumu 'sonra' ya da 'once' olmalı, gelen: ${String(konum)}`);
-  }
+  const konum = secim('sembolKonumu', secenekler.sembolKonumu, ['sonra', 'once'], 'sonra');
   const sembol = secenekler.sembol ?? '₺';
   const { negatif, tam, kesir } = ayristir(tutar, secenekler.ondalikAyirici);
   const olcekli = yuvarla(tam, kesir, basamak, secenekler.yuvarlama);

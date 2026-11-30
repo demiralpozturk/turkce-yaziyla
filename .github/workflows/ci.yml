@@ -34,6 +34,14 @@ jobs:
       - run: npm run build
       - run: npm run test:dist
 
+      - name: Lint package exports (publint, arethetypeswrong)
+        if: matrix.node == 22
+        run: npm run lint:pkg
+
+      - name: Report bundle size
+        if: matrix.node == 22
+        run: npm run size
+
       - name: Upload coverage report
         if: matrix.node == 22
         uses: actions/upload-artifact@v4

@@ -1,3 +1,4 @@
+import { secim } from './dogrula.js';
 import { ayristir, type GirdiSecenekleri, type SayiGirdisi } from './girdi.js';
 import { paydaKelimeleri, tamSayiKelimeleri } from './kelimeler.js';
 import { birlestir, type YazimSecenekleri } from './yazim.js';
@@ -54,10 +55,7 @@ function kesirKelimeleri(kesir: string, stil: OndalikStili): string[] {
  * @throws {RangeError} Sayı sonlu değilse, 2^53 üstü bir `number` ise ya da tam kısmı 10^36 ve üstüyse.
  */
 export function sayiyiYaziyaCevir(sayi: SayiGirdisi, secenekler: SayiSecenekleri = {}): string {
-  const stil = secenekler.ondalikStili ?? 'virgul';
-  if (stil !== 'virgul' && stil !== 'tam') {
-    throw new TypeError(`ondalikStili 'virgul' ya da 'tam' olmalı, gelen: ${String(stil)}`);
-  }
+  const stil = secim<OndalikStili, OndalikStili>('ondalikStili', secenekler.ondalikStili, ['virgul', 'tam'], 'virgul');
   const girdi = ayristir(sayi, secenekler.ondalikAyirici);
   const { negatif } = girdi;
   let { tam, kesir } = girdi;

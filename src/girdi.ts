@@ -1,3 +1,5 @@
+import { secim, turAdi } from './dogrula.js';
+
 /**
  * Kabul edilen sayı girdileri.
  *
@@ -132,9 +134,7 @@ function metinden(ham: string, secilen: OndalikAyirici | undefined): { negatif: 
 
 /** @internal Girdiyi işaret, tam kısım ve ondalık rakamlara ayırır. Kayan nokta aritmetiği kullanmaz. */
 export function ayristir(girdi: SayiGirdisi, ondalikAyirici?: OndalikAyirici): Ayristirilmis {
-  if (ondalikAyirici !== undefined && ondalikAyirici !== '.' && ondalikAyirici !== ',') {
-    throw new TypeError(`ondalikAyirici '.' ya da ',' olmalı, gelen: ${String(ondalikAyirici)}`);
-  }
+  secim('ondalikAyirici', ondalikAyirici, ['.', ','], undefined);
   if (typeof girdi === 'bigint') {
     const negatif = girdi < 0n;
     return { negatif, tam: negatif ? -girdi : girdi, kesir: '' };
@@ -145,9 +145,7 @@ export function ayristir(girdi: SayiGirdisi, ondalikAyirici?: OndalikAyirici): A
   } else if (typeof girdi === 'string') {
     sonuc = metinden(girdi, ondalikAyirici);
   } else {
-    throw new TypeError(
-      `Sayı, bigint ya da metin bekleniyordu, gelen: ${girdi === null ? 'null' : typeof girdi}`,
-    );
+    throw new TypeError(`Sayı, bigint ya da metin bekleniyordu, gelen: ${turAdi(girdi)}`);
   }
   const [tam, kesir = ''] = sonuc.govde.split('.') as [string, string?];
   return { negatif: sonuc.negatif, tam: BigInt(tam), kesir };

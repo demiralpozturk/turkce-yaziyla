@@ -1,3 +1,4 @@
+import { turAdi } from './dogrula.js';
 import { BIRLER, bulunmaHali, OLCEKLER, ONLAR } from './kelimeler.js';
 import { kucukHarf } from './yazim.js';
 
@@ -145,7 +146,7 @@ function cozumle(j: Jeton[], metin: string): Cozulmus {
 
 function coz(metin: string): Cozulmus {
   if (typeof metin !== 'string') {
-    throw new TypeError(`Metin bekleniyordu, gelen: ${metin === null ? 'null' : typeof metin}`);
+    throw new TypeError(`Metin bekleniyordu, gelen: ${turAdi(metin)}`);
   }
   if (metin.length > AZAMI_UZUNLUK) throw new RangeError(`Metin çok uzun (en çok ${AZAMI_UZUNLUK} karakter).`);
   const govde = duzle(metin).replace(/\s+/g, '');
