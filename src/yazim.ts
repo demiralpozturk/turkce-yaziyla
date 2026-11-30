@@ -1,3 +1,5 @@
+import { secim } from './dogrula.js';
+
 /**
  * Harf durumu:
  * - `'kucuk'`: bin iki yüz elli (para birimi adları tanımlandığı gibi kalır: Türk lirası)
@@ -32,21 +34,12 @@ function harfUygula(kelime: string, harf: HarfDurumu): string {
   return kelime;
 }
 
-/** @internal Seçenekleri doğrular, varsayılanları uygular. */
-export function harfDurumu(harf: HarfDurumu | undefined): HarfDurumu {
-  if (harf === undefined) return 'kucuk';
-  if (harf !== 'kucuk' && harf !== 'buyuk' && harf !== 'baslik') {
-    throw new TypeError(`harf 'kucuk', 'buyuk' ya da 'baslik' olmalı, gelen: ${String(harf)}`);
-  }
-  return harf;
-}
-
 /**
  * @internal Kelime gruplarını birleştirir. Bitişik yazımda bir grubun kelimeleri boşluksuz
  * birleşir; gruplar (ör. sayı ve para birimi adı) arasında her zaman boşluk kalır.
  */
 export function birlestir(gruplar: string[][], s: YazimSecenekleri): string {
-  const harf = harfDurumu(s.harf);
+  const harf = secim<HarfDurumu, HarfDurumu>('harf', s.harf, ['kucuk', 'buyuk', 'baslik'], 'kucuk');
   const ara = s.bitisik ? '' : ' ';
   return gruplar
     .filter((g) => g.length > 0)

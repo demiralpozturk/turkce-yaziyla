@@ -1,3 +1,5 @@
+import { secim } from './dogrula.js';
+
 /**
  * Ondalık yuvarlama modu. Yuvarlama sayının mutlak değeri üzerinde yapılır, işaret sonra eklenir:
  * - `'yarim-yukari'` (varsayılan, ticari yuvarlama): yarım ve üstü sıfırdan uzağa. 1,005 -> 1,01; -1,005 -> -1,01
@@ -8,7 +10,7 @@
  */
 export type YuvarlamaModu = 'yarim-yukari' | 'yarim-cift' | 'kes' | 'yukari' | 'hata';
 
-const MODLAR: readonly string[] = ['yarim-yukari', 'yarim-cift', 'kes', 'yukari', 'hata'];
+const MODLAR: readonly YuvarlamaModu[] = ['yarim-yukari', 'yarim-cift', 'kes', 'yukari', 'hata'];
 
 /** @internal */
 export function basamakDogrula(basamak: number, ad: string, azami: number): number {
@@ -26,11 +28,9 @@ export function yuvarla(
   tam: bigint,
   kesir: string,
   basamak: number,
-  mod: YuvarlamaModu = 'yarim-yukari',
+  yuvarlama?: YuvarlamaModu,
 ): bigint {
-  if (!MODLAR.includes(mod)) {
-    throw new TypeError(`yuvarlama şunlardan biri olmalı: ${MODLAR.join(', ')}; gelen: ${String(mod)}`);
-  }
+  const mod = secim('yuvarlama', yuvarlama, MODLAR, 'yarim-yukari');
   const ilk = kesir.slice(0, basamak).padEnd(basamak, '0');
   const artan = kesir.slice(basamak);
   let deger = tam * 10n ** BigInt(basamak) + (basamak > 0 ? BigInt(ilk) : 0n);
