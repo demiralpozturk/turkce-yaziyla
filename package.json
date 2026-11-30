@@ -59,6 +59,8 @@
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
     "test:dist": "node scripts/smoke.mjs && node scripts/smoke.cjs",
+    "size": "node scripts/size.mjs",
+    "lint:pkg": "publint --strict && attw --pack .",
     "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run test:dist"
   },
   "publishConfig": {
@@ -66,8 +68,11 @@
     "provenance": true
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.27.7",
     "fast-check": "^4.11.0",
+    "publint": "^0.3.25",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
